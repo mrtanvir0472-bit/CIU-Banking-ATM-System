@@ -1,0 +1,5 @@
+[2026-12-20 17:43:03] Account 1: Account created
+[2026-12-20 17:43:16] Account 1: Login successful
+[2026-12-20 17:44:09] Account 0: Invalid admin PIN attempt
+[2026-12-20 17:44:16] Account 0: Invalid admin PIN attempt
+[2026-12-20 17:45:41] Account 0: Invalid admin PIN attempt
