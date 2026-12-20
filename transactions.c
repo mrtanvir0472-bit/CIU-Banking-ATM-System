@@ -1,65 +1,13 @@
-#include <stdio.h>
-#include <string.h>
-#include <time.h>
+#include "bank.h"
 
-#define MAX_ACCOUNTS     100
-#define MAX_TRANSACTIONS 5000
-#define NAME_LEN         50
-#define NOTE_LEN         20
-
-#define MIN_BALANCE      500.0
-#define DAILY_LIMIT      50000.0
-#define MAX_AMOUNT       1000000.0
-
-typedef enum { ACC_SAVINGS, ACC_CURRENT } AccountType;
-typedef enum { TXN_DEPOSIT, TXN_WITHDRAWAL, TXN_TRANSFER_OUT, TXN_TRANSFER_IN } TxnType;
-typedef enum { STATUS_SUCCESS, STATUS_FAILED } TxnStatus;
-
-typedef struct {
-    long          accNo;
-    char          name[NAME_LEN];
-    AccountType   type;
-    double        balance;
-    unsigned long pinHash;
-    int           failedAttempts;
-    int           locked;
-    double        withdrawnToday;
-    int           lastWithdrawDate;
-} Account;
-
-typedef union {
-    long counterparty;
-    char note[NOTE_LEN];
-} Details;
-
-typedef struct {
-    int       id;
-    long      accNo;
-    TxnType   type;
-    double    amount;
-    time_t    timestamp;
-    double    balanceAfter;
-    TxnStatus status;
-    Details   details;
-} Transaction;
-
-typedef struct {
-    Account     accounts[MAX_ACCOUNTS];
-    int         accountCount;
-    Transaction history[MAX_TRANSACTIONS];
-    int         txnCount;
-} Bank;
-
-Account *find_account(Bank *bank, long accNo);
-
-static int today_date(void)
+int today_date(void)
 {
     time_t now = time(NULL);
     struct tm *t = localtime(&now);
     return (t->tm_year + 1900) * 10000 + (t->tm_mon + 1) * 100 + t->tm_mday;
 }
 
-static int is_valid_amount(double amount)
+int is_valid_amount(double amount)
 {
     return amount > 0 && amount <= MAX_AMOUNT;
 }
@@ -174,7 +122,7 @@ int transfer(Bank *bank, long fromAcc, long toAcc, double amount)
     return 1;
 }
 
-static void clear_line(void)
+void clear_line(void)
 {
     int c;
     while ((c = getchar()) != '\n' && c != EOF)
